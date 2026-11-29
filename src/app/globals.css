@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-paper: #F7F4EC;
+  --color-surface: #FFFDF8;
+  --color-ink: #1A1C16;
+  --color-ink-muted: #5F6156;
+  --color-forest: #1E4633;
+  --color-forest-hover: #3E7C4F;
+  --color-leaf: #3E7C4F;
+  --color-amber: #D9A441;
+  --color-clay: #C4633C;
+  --color-rust: #8C3A2B;
+  --color-line: #E3DDCE;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@theme {
+  --color-paper: #F7F4EC;
+  --color-surface: #FFFDF8;
+  --color-ink: #1A1C16;
+  --color-ink-muted: #5F6156;
+  --color-forest: #1E4633;
+  --color-forest-hover: #3E7C4F;
+  --color-leaf: #3E7C4F;
+  --color-amber: #D9A441;
+  --color-clay: #C4633C;
+  --color-rust: #8C3A2B;
+  --color-line: #E3DDCE;
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Editorial Design System Rules */
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Card Surface with 1px Line Border */
+.journal-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+/* Buttons with tactile feedback & Field Journal transitions */
+.btn-forest {
+  background-color: var(--color-forest);
+  color: #FFFDF8;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 150ms ease, transform 100ms ease;
+  cursor: pointer;
+}
+
+.btn-forest:hover {
+  background-color: var(--color-leaf);
+}
+
+.btn-forest:active {
+  transform: scale(0.98);
+}
+
+.btn-forest:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 150ms ease, transform 100ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-line);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Severity Tag helpers */
+.severity-leaf {
+  color: #3E7C4F;
+  background-color: rgba(62, 124, 79, 0.08);
+  border: 1px solid rgba(62, 124, 79, 0.25);
+}
+
+.severity-amber {
+  color: #D9A441;
+  background-color: rgba(217, 164, 65, 0.08);
+  border: 1px solid rgba(217, 164, 65, 0.25);
+}
+
+.severity-clay {
+  color: #C4633C;
+  background-color: rgba(196, 99, 60, 0.08);
+  border: 1px solid rgba(196, 99, 60, 0.25);
+}
+
+.severity-rust {
+  color: #8C3A2B;
+  background-color: rgba(140, 58, 43, 0.08);
+  border: 1px solid rgba(140, 58, 43, 0.25);
+}
+
+/* Floating shadow only on modals and popovers */
+.floating-shadow {
+  box-shadow: 0 12px 32px -4px rgba(26, 28, 22, 0.12), 0 4px 12px -2px rgba(26, 28, 22, 0.06);
+}
+
+/* Image styling rule: 1px line border and 4px radius */
+img.journal-img {
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+/* Staggered rise and fade entrance (300ms, ease-out, 8px rise) */
+@keyframes riseFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseFade 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Category bar grow animation on mount */
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: left;
+  animation: barGrow 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Signature "Field Stamp" effect for scan results */
+@keyframes fieldStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.08) rotate(-1.5deg);
+  }
+  65% {
+    opacity: 0.95;
+    transform: scale(0.99) rotate(0.2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stamp-item {
+  animation: fieldStamp 240ms cubic-bezier(0.2, 0, 0.3, 1) both;
+}
+
+/* Dedicated Stamp for CO2 badge - stamps last and slightly larger */
+@keyframes stampBadge {
+  0% {
+    opacity: 0;
+    transform: scale(1.28) rotate(-2deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(0.3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stamp-badge {
+  animation: stampBadge 260ms cubic-bezier(0.2, 0, 0.3, 1) both;
+}
+
+/* Border flashes on stamp */
+@keyframes flashLeaf {
+  0% { border-color: #3E7C4F; }
+  100% { border-color: #E3DDCE; }
+}
+@keyframes flashAmber {
+  0% { border-color: #D9A441; }
+  100% { border-color: #E3DDCE; }
+}
+@keyframes flashClay {
+  0% { border-color: #C4633C; }
+  100% { border-color: #E3DDCE; }
+}
+@keyframes flashRust {
+  0% { border-color: #8C3A2B; }
+  100% { border-color: #E3DDCE; }
+}
+
+.flash-leaf { animation: flashLeaf 700ms ease-out forwards; }
+.flash-amber { animation: flashAmber 700ms ease-out forwards; }
+.flash-clay { animation: flashClay 700ms ease-out forwards; }
+.flash-rust { animation: flashRust 700ms ease-out forwards; }
+
+/* SVG Check stroke draw animation */
+@keyframes drawCheckStroke {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-check-draw {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 0;
+  animation: drawCheckStroke 250ms ease-out forwards;
+}
+
+/* Toast Slide-In from bottom-right */
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast-slide-in {
+  animation: toastSlide 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Caret blinking for typewriter */
+@keyframes inkCaret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.ink-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: var(--color-ink);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: inkCaret 800ms infinite ease-in-out;
+}
+
+/* Coach Thinking Dots Pulse */
+@keyframes dotWave {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.dot-pulse-1 { animation: dotWave 1.2s infinite ease-in-out 0ms; }
+.dot-pulse-2 { animation: dotWave 1.2s infinite ease-in-out 200ms; }
+.dot-pulse-3 { animation: dotWave 1.2s infinite ease-in-out 400ms; }
+
+/* Custom Scrollbar styled for Field Journal */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

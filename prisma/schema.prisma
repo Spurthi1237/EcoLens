@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model EmissionFactor {
+  key         String   @id
+  name        String
+  category    String   // FOOD, TRANSPORT, ENERGY, WASTE
+  co2PerUnit  Float
+  unit        String
+  icon        String
+}
+
+model Activity {
+  id          String   @id @default(cuid())
+  source      String   @default("MANUAL") // SCAN or MANUAL
+  label       String
+  category    String   // FOOD, TRANSPORT, ENERGY, WASTE
+  quantity    Float
+  unit        String
+  co2Kg       Float
+  imagePath   String?
+  createdAt   DateTime @default(now())
+}
+
+model Scenario {
+  id          String   @id
+  name        String
+  description String
+  effectType  String   // TRANSPORT_REDUCTION, FOOD_REDUCTION, ENERGY_REDUCTION, COMMUTE_REDUCTION
+  effectValue Float    // fraction e.g. 0.70, 0.45, 0.60, 0.40
+  enabled     Boolean  @default(false)
+}
+
+model Message {
+  id          String   @id @default(cuid())
+  role        String   // "user" or "assistant"
+  content     String
+  createdAt   DateTime @default(now())
+}
